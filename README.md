@@ -1,44 +1,23 @@
 # Online Shopping Center
-## Project Description
 
-This project is a C++ console-based online shopping center. The program allows users to view products, add products to a shopping cart, view the cart, and complete checkout as either a regular customer or a premium customer. The project also includes an admin menu that allows an administrator to view products, add new products, and update product inventory.
+#### Video Demo: Coming soon
 
-The purpose of this project is to demonstrate object-oriented programming principles in C++, including encapsulation, inheritance, and polymorphism. The system is designed to be simple, organized, and easy to understand while still showing the structure of a real online shopping platform.
+#### Description:
 
-## Features
-- View available products
-- Add products to a shopping cart
-- View shopping cart and total price
-- Checkout as a regular customer
-- Checkout as a premium customer with a 10% discount
-- Admin menu for product management
-- Add new products
-- Update product inventory
-- Menu-driven user interface
-## Object-Oriented Programming Concepts Used
-Encapsulation
+The Online Shopping Center is a console-based C++ application designed to simulate the basic functions of an online retail system. The program allows a user to browse a product catalog, create a customer profile, add products to a shopping cart, update cart quantities, remove products from the cart, and complete a simulated checkout process. The system also includes an administrator menu that allows products in the catalog to be added, updated, or removed. In addition, the project includes a multithreading simulation that demonstrates how multiple users or tasks may attempt to interact with shared product stock at the same time.
 
-The Product class uses private data members such as product ID, name, category, price, and quantity. These values are accessed and updated through public class functions. This helps protect the data and keeps the program organized.
+The purpose of this project was to practice object-oriented programming concepts in C++, including classes, encapsulation, inheritance, and polymorphism. The program uses a Product class to represent items in the store. Each product includes a product ID, name, description, price, and stock quantity. These attributes are kept private, and public methods are used to access or update the product information. This design supports encapsulation because the data is not directly changed from outside the class. Instead, the program interacts with product data through controlled class functions.
 
-Inheritance
+The ShoppingCart class manages the products that a user adds to the cart. Each cart item stores a product ID and quantity, which allows the program to track how many units of a product the user wants to purchase. The shopping cart includes functions to add products, remove products, update product quantities, check whether the cart is empty, and clear the cart after checkout. This design decision was important because an online shopping system should not simply list the same product multiple times. It should track the product and the quantity selected by the user.
 
-The PremiumCustomer class inherits from the Customer class. This allows the premium customer to reuse the basic customer structure while adding special behavior, such as a discount during checkout.
+The User class stores customer information, including the user’s name, email address, shipping address, and shopping cart. The program also demonstrates inheritance by using three different user types: RegularUser, PremiumUser, and VIPUser. These classes inherit from the base User class and define different discount rates. A regular user receives no discount, a premium user receives a 10% discount, and a VIP user receives a 20% discount. This was included to show how different types of customers can share common features while also having unique privileges.
 
-Polymorphism
+The checkout system allows the user to view the cart, see the subtotal, discount, and final total, and then confirm whether they want to complete the purchase. If the user types yes, the program validates that the selected products still have enough stock available. If the stock is available, the program reduces the stock quantity in the catalog and prints the order details, including the customer name, email, shipping address, user type, and final amount paid. This helps simulate a real online shopping process where inventory should be updated after a successful purchase.
 
-The checkout system uses polymorphism by allowing regular customers and premium customers to calculate the final total differently. The regular customer pays the full cart total, while the premium customer receives a 10% discount.
+The program also includes a simple multithreading simulation. This part of the project uses C++ threads to simulate multiple users attempting to purchase products at the same time. A mutex lock is used to protect the shared product catalog, especially the stock quantities. This is important because if multiple users try to update the same product stock at the same time, the program needs to prevent unsafe changes and maintain data integrity. The multithreading feature is simple, but it demonstrates the basic idea of concurrency and thread safety in a shopping system.
 
-## Main Classes
-- Product: Stores product information such as ID, name, category, price, and quantity.
-- Store: Manages the product list and inventory updates.
-- ShoppingCart: Stores selected products, displays the cart, and calculates the cart total.
-- Customer: Represents a regular customer.
-- PremiumCustomer: Represents a premium customer with discount benefits.
-## How to Run the Program
-1. Open the project in Code::Blocks.
-2. Open main.cpp.
-3. Build and run the program.
-4. Use the menu options to view products, add items to the cart, checkout, or access the admin menu.
-## Author
+The main file for this project is main.cpp. This file contains all of the classes, functions, menus, and program logic for the application. The project was kept in a single file to make it easier to compile, test, and demonstrate for this final assignment. The file includes the Product class, ShoppingCart class, User class, inherited user classes, input validation functions, catalog management functions, checkout logic, and the multithreading simulation.
 
-Ricky Hughes
+One key design decision was to make the application menu-driven. A console menu makes the program easier to test and demonstrate because the user can clearly choose actions such as viewing the catalog, creating a user, shopping, managing products, checking out, or running the multithreading simulation. Another important design decision was to keep the project practical and understandable. Rather than trying to build a complex commercial system, this project focuses on the required features and demonstrates them clearly in a working C++ application.
+
+Overall, the Online Shopping Center project demonstrates how C++ can be used to build a basic shopping system with product management, user accounts, shopping cart quantities, checkout processing, inventory updates, inheritance-based discounts, and multithreaded stock simulation. It brings together several important programming concepts in one complete application.
