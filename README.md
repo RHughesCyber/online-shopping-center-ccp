@@ -1,6 +1,6 @@
 # Online Shopping Center
 
-#### Video Demo: Coming soon
+#### Video Demo: https://youtu.be/VU2U82emRXM
 
 #### Description:
 
